@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Solflare Just Changed the Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  /* ─── SOLFLARE BRAND PALETTE ─── */
+  :root {
+    --sf-yellow: #FFC800;        /* Solflare signature yellow */
+    --sf-yellow-dim: #D4A700;    /* muted yellow for secondary use */
+    --sf-yellow-pale: #FFE066;   /* lighter yellow for subtle tints */
+    --sf-black: #000000;         /* pure brand black */
+    --sf-black-1: #0D0D0D;       /* near-black surface */
+    --sf-black-2: #141414;       /* card surface */
+    --sf-black-3: #1C1C1C;       /* elevated surface */
+    --sf-white: #F5F0E8;         /* warm off-white for body text */
+    --sf-muted: #666660;         /* muted text on black */
+    --sf-border: #222222;        /* subtle borders */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sf-black);
+    color: var(--sf-white);
+    font-family: 'Instrument Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 55% 35%, rgba(255,200,0,0.1) 0%, transparent 65%),
+      radial-gradient(ellipse 35% 35% at 15% 75%, rgba(255,200,0,0.05) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--sf-border);
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sf-yellow);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 13vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--sf-white);
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--sf-yellow);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: var(--sf-muted);
+    max-width: 520px;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--sf-muted);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 1s forwards;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--sf-yellow);
+    animation: lineGrow 1.5s ease 1.2s infinite alternate;
+  }
+
+  @keyframes lineGrow {
+    from { width: 20px; opacity: 0.4; }
+    to   { width: 60px; opacity: 1; }
+  }
+
+  /* ─── TICKER BAND ─── */
+  .stat-band {
+    background: var(--sf-yellow);
+    padding: 1.1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .stat-band-inner {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+
+  .stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--sf-black);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0 2.5rem;
+  }
+
+  .stat-item .dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--sf-black);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section {
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sf-yellow);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--sf-yellow);
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--sf-white);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--sf-yellow);
+  }
+
+  p {
+    font-size: 1.05rem;
+    color: #A8A49D;
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+  }
+
+  strong {
+    color: var(--sf-white);
+    font-weight: 600;
+  }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-left: 3px solid var(--sf-yellow);
+    background: var(--sf-black-2);
+    padding: 1.5rem 1.75rem;
+    margin: 2rem 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .callout p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--sf-white);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ─── MEME CARD ─── */
+  .meme-card {
+    background: var(--sf-black-2);
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meme-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--sf-yellow);
+  }
+
+  .meme-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sf-yellow);
+    margin-bottom: 1.2rem;
+    opacity: 0.8;
+  }
+
+  .meme-text { color: var(--sf-white); line-height: 2; }
+  .meme-text .speaker { color: var(--sf-yellow); font-weight: 700; }
+  .meme-text .line { display: block; padding: 0.1rem 0; }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-quote {
+    padding: 3rem 0;
+    border-top: 1px solid var(--sf-border);
+    border-bottom: 1px solid var(--sf-border);
+    margin: 3rem 0;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--sf-yellow);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+  }
+
+  .pull-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-style: italic;
+    color: var(--sf-white);
+    max-width: 600px;
+    margin: 0 auto 1rem;
+    line-height: 1.4;
+  }
+
+  .pull-quote cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--sf-muted);
+    letter-spacing: 0.15em;
+    font-style: normal;
+  }
+
+  /* ─── BEFORE / AFTER ─── */
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+
+  .ba-col {
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .ba-col.before {
+    background: #1A0505;
+    border: 1px solid #5A1A1A;
+  }
+
+  .ba-col.after {
+    background: #051A08;
+    border: 1px solid #1A5A22;
+  }
+
+  .ba-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .before .ba-label { color: #FF5555; }
+  .after  .ba-label { color: #44DD66; }
+
+  .ba-col ol {
+    padding-left: 1.2rem;
+    font-size: 0.85rem;
+    line-height: 2;
+  }
+
+  .before li { color: #E08080; }
+  .after  li { color: #80DD99; }
+
+  /* ─── FEATURE GRID ─── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--sf-border);
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 2.5rem 0;
+  }
+
+  .feature-cell {
+    background: var(--sf-black-1);
+    padding: 1.5rem;
+  }
+
+  .feature-cell.full {
+    grid-column: 1 / -1;
+    background: var(--sf-black-2);
+    border-top: 1px solid var(--sf-border);
+  }
+
+  .feature-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--sf-yellow);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-desc {
+    font-size: 0.88rem;
+    color: var(--sf-muted);
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sf-border);
+  }
+
+  .divider span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--sf-yellow);
+    letter-spacing: 0.4em;
+    opacity: 0.6;
+  }
+
+  /* ─── OUTRO ─── */
+  .outro {
+    text-align: center;
+    padding: 7rem 2rem;
+    background: var(--sf-yellow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .outro::before {
+    content: 'HOLD STRONG';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13vw;
+    color: rgba(0,0,0,0.07);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  .outro h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--sf-black);
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  .outro p {
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    color: rgba(0,0,0,0.6);
+    font-size: 1rem;
+    position: relative;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--sf-black);
+    color: var(--sf-yellow);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.8rem;
+    border-radius: 3px;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 580px) {
+    .before-after      { grid-template-columns: 1fr; }
+    .feature-grid      { grid-template-columns: 1fr; }
+    .feature-cell.full { grid-column: 1; }
+    .hero-headline     { font-size: 4.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="eyebrow">Breaking // Solana Ecosystem // May 2026</div>
+  <h1 class="hero-headline">
+    You Can Now Swap<br>
+    <em>Without SOL.</em>
+  </h1>
+  <p class="hero-sub">Solflare just quietly fixed one of crypto's most annoying UX problems — and most people scrolled right past it.</p>
+  <div class="scroll-hint">Read on</div>
+</section>
+
+<!-- ─── TICKER ─── -->
+<div class="stat-band">
+  <div class="stat-band-inner">
+    <div class="stat-item">4M+ Active Users <span class="dot"></span></div>
+    <div class="stat-item">$14.5B Managed <span class="dot"></span></div>
+    <div class="stat-item">Gasless Swaps Now Live <span class="dot"></span></div>
+    <div class="stat-item">Zero SOL Required <span class="dot"></span></div>
+    <div class="stat-item">Fees Auto-Deducted From Swap Token <span class="dot"></span></div>
+    <div class="stat-item">No More Stuck Wallets <span class="dot"></span></div>
+    <div class="stat-item">The Stronghold of the Free <span class="dot"></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="stat-item">4M+ Active Users <span class="dot"></span></div>
+    <div class="stat-item">$14.5B Managed <span class="dot"></span></div>
+    <div class="stat-item">Gasless Swaps Now Live <span class="dot"></span></div>
+    <div class="stat-item">Zero SOL Required <span class="dot"></span></div>
+    <div class="stat-item">Fees Auto-Deducted From Swap Token <span class="dot"></span></div>
+    <div class="stat-item">No More Stuck Wallets <span class="dot"></span></div>
+    <div class="stat-item">The Stronghold of the Free <span class="dot"></span></div>
+  </div>
+</div>
+
+<!-- ─── CONTENT ─── -->
+<div class="content">
+
+  <!-- THE SETUP -->
+  <div class="section">
+    <div class="section-label">The Setup</div>
+    <h2>Picture this. It's 2 AM. A token is mooning.</h2>
+    <p>You bought a bag of some Solana memecoin last week on a whim. It's up 4x. You're shaking. You pull up Solflare ready to swap it for USDC and lock in those gains.</p>
+    <p>Then you see it.</p>
+    <div class="callout">
+      <p>"Insufficient SOL balance to cover transaction fees."</p>
+    </div>
+    <p>Your SOL wallet? Bone dry. You forgot to keep the buffer. The token is moving. You can't swap. You watch it peak. You watch it retrace. You sit in silence holding your bag, spiritually ruined, definitely texting nobody about this.</p>
+    <p>This was the Solana tax. Not the price volatility — the ritual humiliation of needing to hold SOL just to <em>use</em> SOL tokens.</p>
+  </div>
+
+  <!-- MEME 1 -->
+  <div class="section">
+    <div class="meme-card">
+      <div class="meme-label">// Reconstructed scene // every Solana user at some point //</div>
+      <div class="meme-text">
+        <span class="line"><span class="speaker">You:</span> "ok lemme swap this token before it dumps"</span>
+        <span class="line"><span class="speaker">Solana:</span> "you need SOL for fees"</span>
+        <span class="line"><span class="speaker">You:</span> "I have tokens though"</span>
+        <span class="line"><span class="speaker">Solana:</span> "yeah but not SOL"</span>
+        <span class="line"><span class="speaker">You:</span> "can I pay fees with the token I'm selling"</span>
+        <span class="line"><span class="speaker">Solana:</span> "lol no"</span>
+        <span class="line"><span class="speaker">You:</span> "so I need SOL to get SOL"</span>
+        <span class="line"><span class="speaker">Solana:</span> "correct"</span>
+        <span class="line"><span class="speaker">You:</span> *stares at the ceiling*</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- THE HISTORY -->
+  <div class="section">
+    <div class="section-label">The History</div>
+    <h2>This wasn't a bug. It was <em>the rule.</em></h2>
+    <p>Since Solana launched, the deal has always been the same: to do <em>anything</em> on-chain, you need native SOL in your wallet. Not as collateral — just as a tax to breathe. Every swap, every send, every tiny interaction needed a small SOL balance sitting there like a bouncer at the door.</p>
+    <p>Solflare's own help docs literally told users to maintain a minimum of <strong>0.05 SOL</strong> at all times. That was the rule. That was reality. Not because of greed — because that's just how Solana's fee mechanism worked at the protocol level.</p>
+    <p>And for most experienced users? Fine. You knew the drill. Keep the buffer topped up, move on. But for newcomers? For someone who just got gifted a meme token? For anyone who ran their SOL to zero after a buying spree? It was a wall. A genuinely confusing, friction-full wall that turned "crypto is easy now" into a lie.</p>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <div class="section">
+    <div class="section-label">Before vs. After</div>
+    <h2>The experience, then and now.</h2>
+    <div class="before-after">
+      <div class="ba-col before">
+        <div class="ba-label">😵 Before</div>
+        <ol>
+          <li>Receive token airdrop</li>
+          <li>Want to swap it</li>
+          <li>No SOL in wallet</li>
+          <li>Can't swap — blocked</li>
+          <li>Go buy SOL somewhere</li>
+          <li>Transfer SOL to wallet</li>
+          <li>Wait for confirmation</li>
+          <li>Finally try again</li>
+          <li>Token already dumped</li>
+        </ol>
+      </div>
+      <div class="ba-col after">
+        <div class="ba-label">✅ After</div>
+        <ol>
+          <li>Receive token airdrop</li>
+          <li>Want to swap it</li>
+          <li>No SOL in wallet</li>
+          <li>Swap anyway</li>
+          <li>Fee auto-deducted from token</li>
+          <li>Done.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- THE MOVE -->
+  <div class="section">
+    <div class="section-label">The Move</div>
+    <h2>Solflare didn't ask for permission. They just <em>fixed it.</em></h2>
+    <p>The feature is elegant in its simplicity: when you swap tokens on Solflare now, the network fee isn't pulled from your SOL balance. It's automatically deducted from the token you're swapping. No SOL required. No separate purchase. No bouncer at the door.</p>
+    <p>It's called fee abstraction — and while the concept has been kicking around in web3 circles for years, actually shipping it in a clean consumer experience is a different thing entirely. Solflare shipped it.</p>
+    <div class="callout">
+      <p>"This is genuinely useful for the 'I have tokens but no SOL to move anything' situation." — actual user, upon discovering this feature</p>
+    </div>
+    <p>That comment is understated to the point of comedy. This isn't just useful. This removes one of the most consistently confusing, frustrating, newcomer-hostile UX problems in the entire Solana ecosystem.</p>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section">
+    <div class="section-label">How It Works</div>
+    <h2>The mechanics, plain English.</h2>
+    <div class="feature-grid">
+      <div class="feature-cell">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">Gasless Swaps</div>
+        <p class="feature-desc">Zero SOL required to initiate a token swap. The fee is bundled directly into the swap itself.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-icon">🔄</span>
+        <div class="feature-title">Auto-Deduction</div>
+        <p class="feature-desc">Fees come out of the token you're selling — not from a separate SOL balance you need to keep topped up.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-icon">👁</span>
+        <div class="feature-title">Watch the Slippage</div>
+        <p class="feature-desc">On thin routes, the all-in cost can be less obvious. Always review your final amount before confirming.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-icon">📱</span>
+        <div class="feature-title">App + Browser</div>
+        <p class="feature-desc">Rolls out across Solflare mobile and browser extension — both experiences fully covered.</p>
+      </div>
+      <div class="feature-cell full">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title">Who This Is Actually For</div>
+        <p class="feature-desc">Newcomers who got gifted a token. Airdrop hunters. People who ran their SOL to zero. Anyone who held a bag and couldn't touch it. That's a lot of people. That's most people.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="section">
+    <div class="pull-quote">
+      <span class="quote-mark">"</span>
+      <p>The best UX is the kind that removes a step you forgot was annoying until it's gone.</p>
+      <cite>— The whole point of this feature</cite>
+    </div>
+  </div>
+
+  <!-- BIGGER PICTURE -->
+  <div class="section">
+    <div class="section-label">The Bigger Picture</div>
+    <h2>This is <em>how crypto actually grows.</em></h2>
+    <p>It's not the bull runs. It's not the celebrity endorsements. It's not the white papers. Crypto grows when the friction goes away — when someone can pick it up at 2 AM with zero prior knowledge and just… use it.</p>
+    <p>The SOL-for-fees requirement was one of those invisible walls that turned curious people into frustrated people. Not because it was technically broken — it worked exactly as intended. But the gap between "how it works under the hood" and "what a normal person expects" was real, and it cost Solana users every single day.</p>
+    <p>Solflare just closed that gap. And they did it quietly — no mega announcement, no countdown timer, no staged launch event. They just shipped it. That's the energy.</p>
+
+    <div class="meme-card">
+      <div class="meme-label">// Timeline energy when this dropped //</div>
+      <div class="meme-text">
+        <span class="line">Solflare: "you can now swap without needing SOL"</span>
+        <span class="line">&nbsp;</span>
+        <span class="line">Power users:&nbsp;&nbsp;&nbsp;👀 wait what</span>
+        <span class="line">New users:&nbsp;&nbsp;&nbsp;&nbsp;wait this wasn't always a thing??</span>
+        <span class="line">Old users who rage-quit:&nbsp;&nbsp;😶</span>
+        <span class="line">Solflare:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🙂</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- TRACK RECORD -->
+  <div class="section">
+    <div class="section-label">Context</div>
+    <h2>Solflare has form for this kind of thing.</h2>
+    <p>Anatoly Yakovenko — co-founder of Solana — once said Solflare is "consistently first to ship any new feature for Solana." That's not marketing copy. That's the guy who built the blockchain complimenting the team building on it.</p>
+    <p>And the list backs it up. Solflare already offers MEV-resistant swaps, DCA and limit orders, in-wallet perpetuals, a hardware wallet (Shield), an AI assistant (Magic), a privacy aggregation layer, and a self-custody debit card accepted at 100 million merchants worldwide.</p>
+    <p>The gasless swap feature isn't a moonshot product announcement. It's a quality-of-life fix that should've existed sooner — and Solflare shipped it anyway, without fanfare, because that's what they do.</p>
+  </div>
+
+  <!-- BE SMART -->
+  <div class="section">
+    <div class="section-label">Be Smart</div>
+    <h2>The one thing to <em>actually</em> watch.</h2>
+    <p>Because this piece isn't a press release — here's the honest note: when fees are deducted from the swap token rather than from SOL, the all-in cost of a trade can be less visible, especially on thin liquidity routes.</p>
+    <p>If the route is thin and market prices move during the swap, you might get less than you expected. Solflare shows you the fee upfront — review it. The feature is real and useful, but it doesn't mean you skip reading the quote before confirming.</p>
+    <p>Eyes open, bags moving. That's the play.</p>
+  </div>
+
+</div>
+
+<!-- ─── OUTRO ─── -->
+<div class="outro">
+  <h3>Go Swap Something.</h3>
+  <p>You don't need SOL to get started anymore. That's the whole point.</p>
+  <a class="cta-btn" href="https://www.solflare.com" target="_blank" rel="noopener">solflare.com →</a>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
